@@ -218,11 +218,218 @@ A new menu item labelled **“Reddit”** appears under **WooCommerce > Marketin
 ----
 
 
+### Success modal should close when clicking 'X', the 'Close' button, or pressing the Escape key
+
+
+**Steps to Test:**
+
+1. When the success modal appears, click the **'X'** icon in the top corner of the modal.
+
+   * Verify the modal closes.
+
+2. Or click the **'Close'** button within the modal.
+
+   * Verify the modal closes.
+
+3. Or press the **Escape** key on the keyboard.
+
+   * Verify the modal closes.
+
+**Expected Result:**
+
+* In all three cases (**'X' icon**, **'Close' button**, **Escape key**), the success modal closes and the user is returned to the main screen without breaking layout or losing expected state.
+
+---
 
 
 
+### Reddit Catalog Item checkbox behaviour on Product Create and Edit screens
+
+
+#### **Checkbox should be checked by default when creating a new product**
+
+**Steps to Test:**
+
+1. Go to **WordPress Admin → Products → Add New**.
+2. Scroll to the **Product data > Reddit**  section.
+3. Observe the default state of the checkbox.
+
+**Expected Result:**
+
+* The Reddit **Catalog Item** checkbox is **visible**.
+* The checkbox is **checked by default**.
+
+---
+
+
+#### **Checkbox should be hidden when the Reddit plugin is disabled**
+
+**Steps to Test:**
+
+1. Go to **Plugins** in WordPress Admin.
+2. **Deactivate** the **Reddit for WooCommerce** plugin.
+3. Go to **Products → Add New**.
+4. Also check **Products → Edit** for any existing product.
+
+**Expected Result:**
+
+* The **Reddit Catalog Item** checkbox is **not visible** on both the **Add New Product** and **Edit Product** screens.
+
+---
+
+
+#### **Merchant can uncheck the checkbox from the Edit Product screen**
+
+**Steps to Test:**
+
+1. With Reddit plugin active, create a new product (checkbox should be checked by default).
+2. Save the product.
+3. Go to **Products → Edit** for the same product.
+4. **Uncheck** the **Reddit Catalog Item** checkbox.
+5. Save/Update the product.
+
+
+**Expected Result:**
+
+* The **Reddit Catalog Item** checkbox remains **unchecked** after saving.
+* No automatic re-check happens unless manually enabled again.
+
+
+---
+
+
+### Verify Catalog CSV generation functionalities. 
+
+#### **Case-1: Trigger CSV export job after onboarding completion**
+
+**Test Steps:**
+
+1. Start the **Reddit for WooCommerce** onboarding process.
+2. Complete all onboarding steps until redirected to the `settings` page.
+3. Check if the **Catalog CSV export job** is running.
+
+**Expected Result:**
+
+* On reaching the `settings` page, the **Catalog CSV export job** should start immediately.
+
+---
+
+#### **Case-2: Verify recurring job is scheduled after onboarding**
+
+**Test Steps:**
+
+1. Complete onboarding as in Case-1.
+2. Go to **WooCommerce → Status → Scheduled Actions**
+3. Search for the Catalog CSV `reddit_for_woocommerce_recurring_catalog_export` recurring job.
+
+**Expected Result:**
+
+* A **recurring job** for Catalog CSV export should be scheduled with frequency **Every 1 day**.
+
+---
+
+#### **Case-3: Recurring schedule is removed after plugin deactivation**
+
+**Test Steps:**
+
+1. Ensure onboarding is complete and the recurring job is visible in Action Scheduler.
+2. Deactivate the **Reddit for WooCommerce** plugin from **Plugins** page.
+3. Check **WooCommerce → Status → Scheduled Actions** again.
+
+**Expected Result:**
+
+* The **recurring Catalog CSV job** `Reddit_for_woocommerce_recurring_catalog_export` should be removed from the schedule.
+
+---
+
+#### **Case-4: Recurring schedule is re-added after plugin reactivation (if onboarding complete)**
+
+**Test Steps:**
+
+1. Complete onboarding and ensure the recurring job is present.
+2. Deactivate and then reactivate the **Reddit for WooCommerce** plugin.
+3. Check **WooCommerce → Status → Scheduled Actions**.
+
+**Expected Result:**
+
+* The **recurring Catalog CSV job** should be re-added with **once daily** frequency after activation, **only if** onboarding has already been completed.
+
+---
+
+#### **Case-5: Verify Snackbar Notice when no products exist and Generate CSV is pressed**
+
+**Test Steps:**
+
+1. Ensure there are **no published products** on the WooCommerce site.
+2. Go to the **Reddit for WooCommerce settings** page.
+3. Locate and click the **Generate CSV** button.
+
+**Expected Result:**
+
+* A **Snackbar notice** should appear at the bottom of the screen (as shown in the reference image).
+* The notice should clearly inform the user that there are **no products available** for CSV generation.
+* No CSV generation process should start.
+
+
+<img width="873" height="256" alt="Screenshot 2025-09-29 at 5 54 17 PM" src="https://github.com/user-attachments/assets/f85004ff-06ed-49b9-9c9f-3eee82f73b3c" />
+
+
+---
+
+
+#### **Case-6: Generate CSV when products are available**
+
+**Test Steps:**
+
+1.  Ensure there is **at least one published product** in the WooCommerce store.
+    
+2.  Go to the **Reddit for WooCommerce settings** page.
+    
+3.  Click the **Generate CSV** button.
+    
+
+**Expected Result:**
+
+-   A message appears: **"We’re generating your CSV file… This may take a few seconds."**
+    
+-   The CSV generation process should start immediately.
+    
+-   No error or warning messages should be displayed.
+    
+-   Once completed, it should show a message like "Last exported on _Date_ & _Time_."
+
+<img width="1129" height="193" alt="Screenshot 2025-09-29 at 5 57 58 PM" src="https://github.com/user-attachments/assets/31bb6448-b5e4-40d1-a8dd-2543c8091d1c" />
+
+
+<img width="1211" height="195" alt="Screenshot 2025-09-29 at 5 56 16 PM" src="https://github.com/user-attachments/assets/18d43582-f7fb-46a2-bdd8-dde39d164489" />
+
+
+----
+
+#### Case-7: Verify Product Catalogue sync in Reddit Dashboard
+
+**Steps to Test:**
+
+1. Log in to the [Reddit Ads Dashboard](https://ads.reddit.com/) with the connected Reddit Business account.
+2. Navigate to the **Catalogs** section.
+3. Locate the synced catalog associated with the WooCommerce store.
+4. Verify that the **Catalog name** matches the WooCommerce store name.
+
+**Expected Result:**
+
+* The product catalog should appear in the **Product Catalogs** section.
+* The catalog should display the following details correctly:
+
+  * **Name** – Matches the WooCommerce store name.
+  * **Catalog Health** – Shows sync/health status.
+  * **Products** – Total number of synced products.
+  * **Rejected Products** – Count of products rejected by Reddit.
+  * **Approved Products** – Count of successfully approved products.
+  * **Last Updated** – Shows the most recent sync date/time.
+
+<img width="1129" height="359" alt="Screenshot 2025-09-29 at 6 12 12 PM" src="https://github.com/user-attachments/assets/74aec2fc-cbba-4db3-b5d3-cbb0c230ac9f" />
 
 
 
-
+---
 
