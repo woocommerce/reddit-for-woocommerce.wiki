@@ -433,3 +433,22 @@ A new menu item labelled **“Reddit”** appears under **WooCommerce > Marketin
 
 ---
 
+
+### Verify Reddit Pixel Tracking Events on WooCommerce Store
+
+Step No. | Test Steps | Expected Result
+-- | -- | --
+1 | Open the store homepage. | Reddit Pixel Helper should show PageVisit event fired.
+2 | Navigate to any Single Product Page. | Reddit Pixel Helper should show ViewContent event fired with parameters:• id (Product id)• name (product name)
+3 | Click Add to Cart for the product. | Reddit Pixel Helper should show AddToCart event fired with parameters:• itemCount, value, currency, products id, product name
+4 | Proceed to checkout and place an order successfully. | Reddit Pixel Helper should show Purchase event fired with parameters:• price (Total order value)• currency• conversionId•  product's id and name, itemCount
+
+
+
+https://github.com/user-attachments/assets/9e6c0c69-6b2d-428c-a481-e59c07f570a3
+
+
+----
+
+
+
