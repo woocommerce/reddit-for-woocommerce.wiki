@@ -1,3 +1,6 @@
+### Note: These cases are under WIP.
+
+
 ### Plugin Activation Behaviour – Reddit for WooCommerce (Dependency on WooCommerce)
 
 
@@ -475,8 +478,18 @@ define( 'REDDIT_FOR_WOOCOMMERCE_DEBUG', true );
 | 3        | Click **Add to Cart**.                    | **AddToCart** event is logged with cart data.  Example `json { "event_type": { "tracking_type": "AddToCart" }, "event_metadata": { "conversion_id": "83fc5f55-7379-4fb8-830c-f4c9c39d0872", "item_count": 1, "value_decimal": 14, "currency": "USD", "products": [ { "id": "60", "name": "Simple Product" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }`                                         |
 | 4        | Complete **Checkout** and place an order. | **Purchase** event is logged with order details. Example `json { "event_type": { "tracking_type": "Purchase" }, "event_metadata": { "conversion_id": "wc_order_fNJwU8EPw9J3S", "item_count": 3, "value_decimal": 314, "currency": "USD", "products": [ { "id": "60", "name": "Simple Product" }, { "id": "62", "name": "Variation Product - Red" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }` |
 
----
 
+
+
+
+
+https://github.com/user-attachments/assets/40218f22-4438-481b-bb1d-e01fc649d793
+
+
+https://github.com/user-attachments/assets/0d83c7c3-b656-4701-b599-b36e2c0347c3
+
+
+---
 
 
 
