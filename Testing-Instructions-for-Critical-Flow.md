@@ -451,4 +451,33 @@ https://github.com/user-attachments/assets/9e6c0c69-6b2d-428c-a481-e59c07f570a3
 ----
 
 
+### Verify Conversion Tracking via Conversions API
+
+**Steps:**
+
+* 
+1. Conversion tracking is enabled in **Reddit > Settings > Track Conversions**.
+2. Test customer account is available for placing an order.
+3. Add the following line in `wp-config.php` to log API responses locally:
+
+```php
+define( 'REDDIT_FOR_WOOCOMMERCE_DEBUG', true );
+```
+4. Check log under WooCommerce > Status > Logs > plugin-reddit-for-woocommerce.
+
+
+**Steps to Test & Expected Results**
+
+| Step No. | Test Steps                                | Expected Result (Event Payload Example)                                |
+| -------- | ------------- | --------- |
+| 1        | Open the store **Homepage**.              | **PageVisit** event is logged with metadata.    Example:  `json { "event_at": "2025-09-02T12:29:45+00:00", "event_type": { "tracking_type": "PageVisit" }, "event_metadata": { "conversion_id": "473b283a-b4ee-4de6-88f8-6bc6b5b9439b" }, "user": { "ip_address": "xxx", "user_agent": "xxx", "uuid": "from _rdt_uuid cookie" } }`                                                                          |
+| 2        | Navigate to a **Single Product Page**.    | **ViewContent** event is logged with product details. Example.  `json { "event_type": { "tracking_type": "ViewContent" }, "event_metadata": { "conversion_id": "83fc5f55-7379-4fb8-830c-f4c9c39d0872", "products": [ { "id": "60", "name": "Simple Product" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }`                                                                                        |
+| 3        | Click **Add to Cart**.                    | **AddToCart** event is logged with cart data.  Example `json { "event_type": { "tracking_type": "AddToCart" }, "event_metadata": { "conversion_id": "83fc5f55-7379-4fb8-830c-f4c9c39d0872", "item_count": 1, "value_decimal": 14, "currency": "USD", "products": [ { "id": "60", "name": "Simple Product" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }`                                         |
+| 4        | Complete **Checkout** and place an order. | **Purchase** event is logged with order details. Example `json { "event_type": { "tracking_type": "Purchase" }, "event_metadata": { "conversion_id": "wc_order_fNJwU8EPw9J3S", "item_count": 3, "value_decimal": 314, "currency": "USD", "products": [ { "id": "60", "name": "Simple Product" }, { "id": "62", "name": "Variation Product - Red" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }` |
+
+---
+
+
+
+
 
