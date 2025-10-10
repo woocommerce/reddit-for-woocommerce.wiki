@@ -54,7 +54,7 @@ Verify that the Reddit for WooCommerce plugin cannot be activated if WooCommerce
 **Expected Result:**
 A new menu item labelled **“Reddit”** appears under **WooCommerce > Marketing**.
 
-<img width="698" height="886" alt="image" src="https://github.com/user-attachments/assets/eff14881-d823-4b12-83ea-50f757b48b8a" />
+
 
 
 -----
@@ -72,7 +72,7 @@ A new menu item labelled **“Reddit”** appears under **WooCommerce > Marketin
 * The user is redirected to the **“Set up your accounts”** screen.
 * This screen provides step-by-step guidance for the merchant to complete the initial configuration, such as connecting a **WordPress.com account** and a **Reddit** account.
 
-<img width="1765" height="626" alt="Screenshot 2025-09-29 at 4 15 46 PM" src="https://github.com/user-attachments/assets/dc8538c8-dded-4ff5-8424-7cbff312995b" />
+
 
 ----
 
@@ -98,7 +98,7 @@ A new menu item labelled **“Reddit”** appears under **WooCommerce > Marketin
   * A **green checkmark** indicating the connection status.
   * The **connected WordPress.com account’s email address** displayed within the card.
 
-<img width="1857" height="692" alt="Screenshot 2025-09-29 at 4 26 05 PM" src="https://github.com/user-attachments/assets/871498b2-bbef-4df6-a57a-9dbde61e31d2" />
+
 
 ----
 
@@ -127,7 +127,6 @@ A new menu item labelled **“Reddit”** appears under **WooCommerce > Marketin
   * **Pixel ID** linked to the connected Reddit Ads account.
   * A **green checkmark** indicating the connection status.
 
-<img width="3814" height="1764" alt="image" src="https://github.com/user-attachments/assets/1c7b0abe-25a7-4084-be5a-62cb4e976027" />
 
 
 ----
@@ -154,7 +153,7 @@ A new menu item labelled **“Reddit”** appears under **WooCommerce > Marketin
 * The setup flow prompts the merchant to create a **new Reddit Business account**.
 * Once the new connection is complete, the **Email Id, Business Name, Ads Account, and Pixel ID** update to reflect the newly connected account.
 
-<img width="2386" height="1794" alt="image" src="https://github.com/user-attachments/assets/988a9e70-0a81-4c18-a5c1-a1da6ca13d3e" />
+
 
 ---
 
