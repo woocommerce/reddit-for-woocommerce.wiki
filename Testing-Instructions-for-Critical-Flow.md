@@ -300,6 +300,58 @@ A new menu item labelled **“Reddit”** appears under **WooCommerce > Marketin
 ---
 
 
+### Verify that a notice is displayed when the user doesn’t have the **Catalog Manager** role.
+
+**Precondition:**
+User account is connected but does **not** have the **Catalog Manager** role assigned.
+
+**Test Steps:**
+
+1. Log in to the WordPress Admin Dashboard.
+2. Navigate to **Marketing › Reddit › Complete the onboarding flow.
+3. Attempt to create a catalog without having the **Catalog Manager** role assigned.
+4. Observe the interface for a notice displayed.
+
+**Expected Result:**
+
+* A notice should appear with the following message:
+
+  > “Your account doesn't have the Catalog Manager role, which is required for catalog creation. Please assign it by going to Your Account › Edit › Member Details & Business Role › Advanced Role here. Once the role is assigned, please click Create Catalog.”
+* The message should be clearly visible and accessible.
+* The user should not be able to proceed with catalog creation until the Catalog Manager role is assigned.
+* The message should include a clear path or guidance to assign the role.
+
+
+<img width="1059" height="314" alt="Screenshot 2025-10-10 at 8 36 07 PM" src="https://github.com/user-attachments/assets/29596a6d-9915-4be0-ad3f-10268d16d60f" />
+
+
+----
+
+
+### Verify that a notice is displayed when there is an error during catalog creation.
+
+
+**Test Steps:**
+
+1. Log in to the WordPress Admin Dashboard.
+2. Navigate to **Marketing › Reddit › Setting Screen** .
+3. Attempt to create a catalog, to simulate or trigger an error (change store currency to any non-supported currency, e.g. INR).
+4. Observe the interface for any notice or warning displayed.
+
+**Expected Result:**
+
+* A notice should appear with the following message:
+
+  > “There was some error creating the Catalog. Please check the logs for more details.”
+* The message should be clearly visible and accessible.
+
+* The message should guide the user to check logs for details on the issue.
+
+<img width="1053" height="265" alt="Screenshot 2025-10-10 at 8 42 19 PM" src="https://github.com/user-attachments/assets/e5f2322d-0725-4645-8ea3-aaa3c02fb0c1" />
+
+---
+
+
 ### Verify Catalog CSV generation functionalities. 
 
 #### **Case-1: Trigger CSV export job after onboarding completion**
