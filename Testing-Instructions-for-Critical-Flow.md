@@ -522,25 +522,27 @@ define( 'REDDIT_FOR_WOOCOMMERCE_DEBUG', true );
 
 **Steps to Test & Expected Results**
 
+**Tracking for `Page Visit` and `ViewContent`:**
+
+- Ensure Pixel and Conversion Tracking are enabled.
+- Verify PageVisit through:
+  `admin-ajax.php → action=reddit_for_woocommerce_PageVisit`
+- Verify ViewContent through:
+  `admin-ajax.php → action=reddit_for_woocommerce_ViewContent`
+- Use fresh navigation rather than page reloads, as reloads intentionally skip these events.
+- Account for marketing consent when a consent banner is enabled.
+- Verify the events in Reddit Events Manager using the matching conversion ID where applicable.
+- Remove the expectation that PageVisit and ViewContent will appear in the WooCommerce debug log.
+
+**Tracking for `Purchase` and `AddToCart`:**
+
 | Step No. | Test Steps                                | Expected Result (Event Payload Example)                                |
 | -------- | ------------- | --------- |
-| 1        | Open the store **Homepage**.              | **PageVisit** event is logged with metadata.    Example:  `json { "event_at": "2025-09-02T12:29:45+00:00", "event_type": { "tracking_type": "PageVisit" }, "event_metadata": { "conversion_id": "473b283a-b4ee-4de6-88f8-6bc6b5b9439b" }, "user": { "ip_address": "xxx", "user_agent": "xxx", "uuid": "from _rdt_uuid cookie" } }`                                                                          |
-| 2        | Navigate to a **Single Product Page**.    | **ViewContent** event is logged with product details. Example.  `json { "event_type": { "tracking_type": "ViewContent" }, "event_metadata": { "conversion_id": "83fc5f55-7379-4fb8-830c-f4c9c39d0872", "products": [ { "id": "60", "name": "Simple Product" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }`                                                                                        |
-| 3        | Click **Add to Cart**.                    | **AddToCart** event is logged with cart data.  Example `json { "event_type": { "tracking_type": "AddToCart" }, "event_metadata": { "conversion_id": "83fc5f55-7379-4fb8-830c-f4c9c39d0872", "item_count": 1, "value_decimal": 14, "currency": "USD", "products": [ { "id": "60", "name": "Simple Product" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }`                                         |
-| 4        | Complete **Checkout** and place an order. | **Purchase** event is logged with order details. Example `json { "event_type": { "tracking_type": "Purchase" }, "event_metadata": { "conversion_id": "wc_order_fNJwU8EPw9J3S", "item_count": 3, "value_decimal": 314, "currency": "USD", "products": [ { "id": "60", "name": "Simple Product" }, { "id": "62", "name": "Variation Product - Red" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }` |
+| 1       | Click **Add to Cart**.                    | **AddToCart** event is logged with cart data.  Example `json { "event_type": { "tracking_type": "AddToCart" }, "event_metadata": { "conversion_id": "83fc5f55-7379-4fb8-830c-f4c9c39d0872", "item_count": 1, "value_decimal": 14, "currency": "USD", "products": [ { "id": "60", "name": "Simple Product" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }`                                         |
+| 2       | Complete **Checkout** and place an order. | **Purchase** event is logged with order details. Example `json { "event_type": { "tracking_type": "Purchase" }, "event_metadata": { "conversion_id": "wc_order_fNJwU8EPw9J3S", "item_count": 3, "value_decimal": 314, "currency": "USD", "products": [ { "id": "60", "name": "Simple Product" }, { "id": "62", "name": "Variation Product - Red" } ] }, "user": { "uuid": "from _rdt_uuid cookie" } }` |
 
 
 
-
-
-
-https://github.com/user-attachments/assets/40218f22-4438-481b-bb1d-e01fc649d793
-
-
-https://github.com/user-attachments/assets/0d83c7c3-b656-4701-b599-b36e2c0347c3
-
-
----
 
 
 
