@@ -509,7 +509,6 @@ https://github.com/user-attachments/assets/9e6c0c69-6b2d-428c-a481-e59c07f570a3
 
 **Steps:**
 
-* 
 1. Conversion tracking is enabled in **Reddit > Settings > Track Conversions**.
 2. Test customer account is available for placing an order.
 3. Add the following line in `wp-config.php` to log API responses locally:
